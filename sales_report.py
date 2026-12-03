@@ -42,13 +42,27 @@ def count_completed_orders(orders):
     return count
 
 
+def sales_by_item(orders):
+    totals = {}
+    for order in orders:
+        if order["status"] == "completed":
+            item = order["item"]
+            totals[item] = totals.get(item, 0) + order["price"] * order["quantity"]
+    return totals
+
+
 def main():
     total = total_sales(orders)
     count = count_completed_orders(orders)
+    item_totals = sales_by_item(orders)
     print("=== Hanami Goods Weekly Sales Report ===")
     print("Period: 2026-11-09 to 2026-11-15")
     print(f"Total sales: {total} yen")
     print(f"Completed orders: {count}")
+    print()
+    print("Sales by item:")
+    for item, item_total in item_totals.items():
+        print(f"  {item}: {item_total} yen")
 
 
 main()
